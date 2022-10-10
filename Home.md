@@ -69,7 +69,7 @@ Config Map Update
 
 
 
-**Update ${env}_EKSWorkerRole and ${env} and ${env}_k8s-devops-assumerole in aws-auth configmap
+*Update ${env}_EKSWorkerRole and ${env} and ${env}_k8s-devops-assumerole in aws-auth configmap*
 
 
 Use case Multiple EKS Admin Users and Read Only Users, EKS worker nodes to connect to Amazon EKS Clusters
