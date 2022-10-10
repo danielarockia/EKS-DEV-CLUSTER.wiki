@@ -1,4 +1,4 @@
-                                              ### _ **DEV CLUSTER PROVISION MANUAL**_
+                                               **DEV CLUSTER PROVISION MANUAL**
 
 
  
