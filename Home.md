@@ -1,4 +1,4 @@
-                                              **DEV CLUSTER PROVISION MANUAL**
+                                              ### _ **DEV CLUSTER PROVISION MANUAL**_
 
 
  
@@ -21,6 +21,7 @@ We only use it to modify environment main.tf as per project requirement, Below I
 ![image](https://user-images.githubusercontent.com/86724973/194864617-0832fccb-7c9b-4266-b3e1-1fb3378dfde2.png)
 
 **Order to Run Terraform Manifests**
+
 ![image](https://user-images.githubusercontent.com/86724973/194862644-d4404a04-d1a9-4c12-898c-ce0b11a562ec.png)
 
 **IAM Roles Module**
@@ -36,6 +37,7 @@ We only use it to modify environment main.tf as per project requirement, Below I
  
 
 **VPC Module**
+
 ![image](https://user-images.githubusercontent.com/86724973/194863313-da55bad1-efcf-499c-937d-2f2ea92439a5.png)
 
 
@@ -50,12 +52,17 @@ We only use it to modify environment main.tf as per project requirement, Below I
 
 
 helm install aws-ebs-csi-driver aws-ebs-csi-driver/aws-ebs-csi-driver -n kube-system -f .\aws-ebs-csi-driver-values.yaml 
+
 helm install metrics-server metrics-server/metrics-server -f metrics-server-values.yaml -n kube-system
+
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller -f .\aws-loadbalancer-controller-values.yaml n kube-system
  
 
 
+
 **Config Map Update**
+
+
 ![image](https://user-images.githubusercontent.com/86724973/194863704-b941115d-7f12-4ec3-9d6b-a81acd84f097.png)
 
 
@@ -79,6 +86,7 @@ Use case Multiple EKS Admin Users and Read Only Users, EKS worker nodes to conne
 
 
 **ClusterRoleBinding**
+
 
 ![image](https://user-images.githubusercontent.com/86724973/194863871-911ba627-79fe-4261-aa39-306b24a5bc45.png)
 
@@ -136,6 +144,9 @@ Subject Name in ClusterRoleBinding should match the group's value in aws-auth Co
 
 
 
+
+
+**How to Connect Cluster using Assumerole**
 
 
 aws eks update-kubeconfig --name dev-cluster --region ap-south-1 --role-arn arn:aws:iam::341118756977:role/DEV_k8s-devops-assumerole
