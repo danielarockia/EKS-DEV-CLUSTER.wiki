@@ -106,7 +106,11 @@ ClusterRoleBinding
 Subject Name in ClusterRoleBinding should match the group's value in aws-auth ConfigMap
 
 
-![image](https://user-images.githubusercontent.com/86724973/194864194-ea7c6e0b-eee8-45c4-85e0-6ec67333f42f.png)
+
+
+
+
+![image](https://user-images.githubusercontent.com/86724973/194865248-c4f29f62-1899-4b9d-98b9-9ecd3705a2b4.png)
 
  
 
