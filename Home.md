@@ -18,9 +18,9 @@
 
 
 We only use it to modify environment main.tf as per project requirement, Below I have referred to VPC Subnet Creation main.tf
-![image](https://user-images.githubusercontent.com/86724973/194859815-29511b38-4749-4dff-ae53-554f43dccc37.png)
+![image](https://user-images.githubusercontent.com/86724973/194902165-cc58bcbb-2aa0-4ac1-b6c4-f1fee145b412.png)
 
-![image](https://user-images.githubusercontent.com/86724973/194864617-0832fccb-7c9b-4266-b3e1-1fb3378dfde2.png)
+![image](https://user-images.githubusercontent.com/86724973/194902276-981eee5e-d2f5-4299-a1fb-4fbdb80e4676.png)
 
 **Order to Run Terraform Manifests**
 
