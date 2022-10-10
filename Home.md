@@ -13,154 +13,44 @@ How are Terraform Projects organized?
 
 ![image](https://user-images.githubusercontent.com/86724973/194859431-7f478a1f-192a-4ddc-b928-51680f35a0ac.png)
 
-Environment
+We only use it to modify environment main.tf as per project requirement, Below I have referred to VPC Subnet Creation main.tf
+![image](https://user-images.githubusercontent.com/86724973/194859815-29511b38-4749-4dff-ae53-554f43dccc37.png)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Modules
- 
-
-
-We only use to modify environment main.tf as per project requirement, Below I have referred VPC Subnet Creation main.tf
- 
-
-
-Update the Region name where resources must be created.
-
-
-
-
-
-
-Update S3 Bucket Name, State file name and region in terraform block to store the tfstate file in S3 backend
-
-
-
-
-The source argument in a module block tells Terraform where to find the source code
- 
-
-
+![image](https://user-images.githubusercontent.com/86724973/194862469-a8e1829a-15ac-4c22-ba87-945429c0b261.png)
 
 Order to Run Terraform Manifests
-
-
-
-
-
-
-
-
-
-3
-
-
-
-
-
-4 1 2
- 
-
-
+![image](https://user-images.githubusercontent.com/86724973/194862644-d4404a04-d1a9-4c12-898c-ce0b11a562ec.png)
 
 IAM Roles Module
+Why do Kubernetes Workloads need to access AWS Services?
+![image](https://user-images.githubusercontent.com/86724973/194862793-a31d96bb-10b3-402b-ac2a-ec4d44deaf0c.png)
 
+![image](https://user-images.githubusercontent.com/86724973/194862960-52879b4a-8dea-4481-8fa2-1b13351c213e.png)
 
-Why do Kubernetes Workloads need to access AWS Services ?
-
-
-
-
-We can create AWS Application, Network Load Balancer with all
-the settings from our EKS Cluster
-
-
-
-Create IAM Role with STS Assume Role Policy, Create IAM Group Policy and IAM Group Note:-For single point EKS Cluster access User management
  
-
-
-Create AmazonEKSClusterPolicy and AmazonEKSServicePolicy
-Role
-
-
-
-
-
-
-Create AmazonEKSWorkerNodePolicy AmazonEKS_CNI_Policy and
-AmazonEC2ContainerRegistryReadOnl y Role
-
-
-Create AmazonEBSCSIDriverPolicy Role for this we can create / resize / delete / retain AWS EBS Volumes from Kubernetes Resources in EKS Cluster
- 
-
-
 
 VPC Module
+![image](https://user-images.githubusercontent.com/86724973/194863313-da55bad1-efcf-499c-937d-2f2ea92439a5.png)
 
 
-
-
-
-
-
-This Module create Private and Public Subnets in Default VPC, Subnet Count and Newbits input values need to provide in main.tf as per our requirement.
  
 
 
 EKS Cluster and Worker Node Module
-
-
-
-Cluster will be provisioned in public subnets and worker nodes will be create in private subnets as per available subnet counts
-
+![image](https://user-images.githubusercontent.com/86724973/194863508-c2cf881c-0583-4130-b0d3-d975c7b37c8e.png)
 
 
 
 
 
-Install foundation layer using HELM with specified value file
-
-
-
-
-
-helm install aws-ebs-csi-driver aws-ebs-csi-driver/aws-ebs-csi-driver -n kube-system -f .\aws-ebs-csi-driver-values.yaml helm install metrics-server metrics-server/metrics-server -f metrics-server-values.yaml -n kube-system
+helm install aws-ebs-csi-driver aws-ebs-csi-driver/aws-ebs-csi-driver -n kube-system -f .\aws-ebs-csi-driver-values.yaml 
+helm install metrics-server metrics-server/metrics-server -f metrics-server-values.yaml -n kube-system
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller -f .\aws-loadbalancer-controller-values.yaml n kube-system
  
 
 
 Config Map Update
-
-
-
-
-
-
-
-
-
-
-
-
+![image](https://user-images.githubusercontent.com/86724973/194863704-b941115d-7f12-4ec3-9d6b-a81acd84f097.png)
 
 
 
@@ -184,6 +74,7 @@ Use case Multiple EKS Admin Users and Read Only Users, EKS worker nodes to conne
 
 ClusterRoleBinding
 
+![image](https://user-images.githubusercontent.com/86724973/194863871-911ba627-79fe-4261-aa39-306b24a5bc45.png)
 
 
 
@@ -208,13 +99,11 @@ ClusterRoleBinding
 
 
 
+Subject Name in ClusterRoleBinding should match the group's value in aws-auth ConfigMap
 
 
+![image](https://user-images.githubusercontent.com/86724973/194864194-ea7c6e0b-eee8-45c4-85e0-6ec67333f42f.png)
 
-
-
-
-Subject Name in ClusterRoleBinding should match the groups value in aws-auth ConfigMap
  
 
 
@@ -228,16 +117,13 @@ Subject Name in ClusterRoleBinding should match the groups value in aws-auth Con
 
 
 
-Use case Multiple	AWS IAM EKS Admin Users
-and Read Only Users, EKS worker nodes to connect to
-Amazon EKS Clusters	Users
 
 
 
 
 
 
-IAM Group: ${env}_k8s-devops-assumerole
+
 
 
 
@@ -248,10 +134,9 @@ aws eks update-kubeconfig --name dev-cluster --region ap-south-1 --role-arn arn:
 
 Provisioning Duration
 
-
-
 Approximate duration to take provision each recourse using terraform
  
+![image](https://user-images.githubusercontent.com/86724973/194864282-75a1e567-7fd3-44ec-9dca-7380ce532cf3.png)
 
 
 
@@ -284,327 +169,3 @@ Approximate duration to take provision each recourse using terraform
 
 
 
-DEV CLUSTER PROVISION MANUAL
- 
-AGENDA:
-
-
-
-
-
-
-1. Terraform Code Structure
-
-
-2. IAM Modules
-
-
-3. Subnet Modules
-
-
-4. EKS Control Plane Modules
-
-
-5. EKS WorkerNode Modules
-
-
-6. ConfigMap Update
-
-
-7. Resource Provisioning Duration
- 
-
-How are Terraform Projects organized?
-
-
-
-
-
-
-
-
-
-Environment
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Modules
- 
-
-
-We only use to modify environment main.tf as per project requirement, Below I have referred VPC Subnet Creation main.tf
- 
-
-
-Update the Region name where resources must be created.
-
-
-
-
-
-
-Update S3 Bucket Name, State file name and region in terraform block to store the tfstate file in S3 backend
-
-
-
-
-The source argument in a module block tells Terraform where to find the source code
- 
-
-
-
-Order to Run Terraform Manifests
-
-
-
-
-
-
-
-
-
-3
-
-
-
-
-
-4 1 2
- 
-
-
-
-IAM Roles Module
-
-
-Why do Kubernetes Workloads need to access AWS Services ?
-
-
-
-
-We can create AWS Application, Network Load Balancer with all
-the settings from our EKS Cluster
-
-
-
-Create IAM Role with STS Assume Role Policy, Create IAM Group Policy and IAM Group Note:-For single point EKS Cluster access User management
- 
-
-
-Create AmazonEKSClusterPolicy and AmazonEKSServicePolicy
-Role
-
-
-
-
-
-
-Create AmazonEKSWorkerNodePolicy AmazonEKS_CNI_Policy and
-AmazonEC2ContainerRegistryReadOnl y Role
-
-
-Create AmazonEBSCSIDriverPolicy Role for this we can create / resize / delete / retain AWS EBS Volumes from Kubernetes Resources in EKS Cluster
- 
-
-
-
-VPC Module
-
-
-
-
-
-
-
-This Module create Private and Public Subnets in Default VPC, Subnet Count and Newbits input values need to provide in main.tf as per our requirement.
- 
-
-
-EKS Cluster and Worker Node Module
-
-
-
-Cluster will be provisioned in public subnets and worker nodes will be create in private subnets as per available subnet counts
-
-
-
-
-
-
-Install foundation layer using HELM with specified value file
-
-
-
-
-
-helm install aws-ebs-csi-driver aws-ebs-csi-driver/aws-ebs-csi-driver -n kube-system -f .\aws-ebs-csi-driver-values.yaml helm install metrics-server metrics-server/metrics-server -f metrics-server-values.yaml -n kube-system
-helm install aws-load-balancer-controller eks/aws-load-balancer-controller -f .\aws-loadbalancer-controller-values.yaml n kube-system
- 
-
-
-Config Map Update
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Update ${env}_EKSWorkerRole and ${env} and ${env}_k8s-devops-assumerole in aws-auth configmap
-
-
-Use case Multiple EKS Admin Users and Read Only Users, EKS worker nodes to connect to Amazon EKS Clusters
- 
-
-
-ClusterRoleBinding
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Subject Name in ClusterRoleBinding should match the groups value in aws-auth ConfigMap
- 
-
-
-
-
-
-
-
-
-
-
-
-
-Use case Multiple	AWS IAM EKS Admin Users
-and Read Only Users, EKS worker nodes to connect to
-Amazon EKS Clusters	Users
-
-
-
-
-
-
-IAM Group: ${env}_k8s-devops-assumerole
-
-
-
-
-aws eks update-kubeconfig --name dev-cluster --region ap-south-1 --role-arn arn:aws:iam::341118756977:role/DEV_k8s-devops-assumerole
- 
-
-
-Provisioning Duration
-
-
-
-Approximate duration to take provision each recourse using terraform
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-ThThank You ou
-
-
-
-
-
-
-
-
-
-
-
-
-ThThank You ou
