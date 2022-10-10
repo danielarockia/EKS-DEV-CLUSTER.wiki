@@ -1,5 +1,5 @@
-                                               **_DEV CLUSTER PROVISION MANUAL_**
 
+![image](https://user-images.githubusercontent.com/86724973/194867491-cd058274-4da4-4c3e-adb8-8810984d0284.png)
 
  
 **AGENDA:**
@@ -10,10 +10,12 @@
 5. EKS WorkerNode Modules
 6. ConfigMap Update
 7. Resource Provisioning Duration
+
  
 **How are Terraform Projects organized?**
 
 ![image](https://user-images.githubusercontent.com/86724973/194859431-7f478a1f-192a-4ddc-b928-51680f35a0ac.png)
+
 
 We only use it to modify environment main.tf as per project requirement, Below I have referred to VPC Subnet Creation main.tf
 ![image](https://user-images.githubusercontent.com/86724973/194859815-29511b38-4749-4dff-ae53-554f43dccc37.png)
