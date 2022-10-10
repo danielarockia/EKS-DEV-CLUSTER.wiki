@@ -16,12 +16,13 @@ How are Terraform Projects organized?
 We only use it to modify environment main.tf as per project requirement, Below I have referred to VPC Subnet Creation main.tf
 ![image](https://user-images.githubusercontent.com/86724973/194859815-29511b38-4749-4dff-ae53-554f43dccc37.png)
 
-![image](https://user-images.githubusercontent.com/86724973/194862469-a8e1829a-15ac-4c22-ba87-945429c0b261.png)
+![image](https://user-images.githubusercontent.com/86724973/194864617-0832fccb-7c9b-4266-b3e1-1fb3378dfde2.png)
 
 Order to Run Terraform Manifests
 ![image](https://user-images.githubusercontent.com/86724973/194862644-d4404a04-d1a9-4c12-898c-ce0b11a562ec.png)
 
 IAM Roles Module
+
 Why do Kubernetes Workloads need to access AWS Services?
 ![image](https://user-images.githubusercontent.com/86724973/194862793-a31d96bb-10b3-402b-ac2a-ec4d44deaf0c.png)
 
