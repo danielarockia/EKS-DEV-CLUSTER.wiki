@@ -26,6 +26,9 @@ IAM Roles Module
 Why do Kubernetes Workloads need to access AWS Services?
 ![image](https://user-images.githubusercontent.com/86724973/194862793-a31d96bb-10b3-402b-ac2a-ec4d44deaf0c.png)
 
+
+
+
 ![image](https://user-images.githubusercontent.com/86724973/194862960-52879b4a-8dea-4481-8fa2-1b13351c213e.png)
 
  
