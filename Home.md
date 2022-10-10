@@ -41,7 +41,7 @@ VPC Module
 
 
 EKS Cluster and Worker Node Module
-![image](https://user-images.githubusercontent.com/86724973/194863508-c2cf881c-0583-4130-b0d3-d975c7b37c8e.png)
+![image](https://user-images.githubusercontent.com/86724973/194864930-19acb007-4d26-4b17-90d2-81e964ba8684.png)
 
 
 
