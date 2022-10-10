@@ -9,17 +9,9 @@ AGENDA:
 6. ConfigMap Update
 7. Resource Provisioning Duration
  
-![image](https://user-images.githubusercontent.com/86724973/194859245-67c0f006-fc1e-4952-99bd-583c4deaa6e4.png)
-
 How are Terraform Projects organized?
 
-
-
-
-
-
-
-
+![image](https://user-images.githubusercontent.com/86724973/194859431-7f478a1f-192a-4ddc-b928-51680f35a0ac.png)
 
 Environment
 
