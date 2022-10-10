@@ -1,4 +1,4 @@
-### ### ## ## **DEV CLUSTER PROVISION MANUAL**
+        __ **DEV CLUSTER PROVISION MANUAL**__
  
 AGENDA:
 1. Terraform Code Structure
